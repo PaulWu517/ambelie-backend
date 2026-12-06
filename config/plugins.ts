@@ -79,8 +79,8 @@ export default () => {
           },
         },
         settings: {
-          defaultFrom: process.env.EMAIL_FROM || process.env.SMTP_DEFAULT_FROM || 'hello@ambelie.com',
-          defaultReplyTo: process.env.EMAIL_REPLY_TO || process.env.SMTP_DEFAULT_REPLY_TO || 'hello@ambelie.com',
+          defaultFrom: process.env.EMAIL_FROM || process.env.SMTP_DEFAULT_FROM || 'Info@ambeile.com',
+          defaultReplyTo: process.env.EMAIL_REPLY_TO || process.env.SMTP_DEFAULT_REPLY_TO || 'Info@ambeile.com',
         },
       },
     },

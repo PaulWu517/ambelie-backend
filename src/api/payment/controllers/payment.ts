@@ -205,7 +205,7 @@ async function handlePaymentSucceeded(paymentIntent, strapi) {
               populate: ['orderItems', 'orderItems.product']
             });
             
-            const adminEmail = process.env.ADMIN_EMAIL || process.env.SMTP_DEFAULT_FROM || 'hello@ambelie.com';
+            const adminEmail = process.env.ADMIN_EMAIL || process.env.SMTP_DEFAULT_FROM || 'Info@ambeile.com';
             const customerName = fullOrder.customerName || paymentIntent.metadata?.customerName || 'Customer';
             const customerEmail = fullOrder.customerEmail || paymentIntent.metadata?.customerEmail || '';
             const orderNumber = fullOrder.orderNumber;
@@ -406,7 +406,7 @@ export default factories.createCoreController('api::payment.payment', ({ strapi 
       };
       
       // 规范化成功/取消回跳地址：优先使用后端环境变量，其次使用前端传入，最后使用默认站点
-      const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || 'https://www.ambelie.com';
+      const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || process.env.FRONTEND_URL || 'https://www.ambeile.com').replace(/\/$/, '');
       const successBase = successUrl || process.env.PAYMENT_SUCCESS_URL || `${siteUrl}/order/success`;
       const cancelBase = process.env.PAYMENT_CANCEL_URL || cancelUrl || `${siteUrl}/cart`;
       // Stripe 要求在 success_url 中使用 {CHECKOUT_SESSION_ID} 以便回跳后识别

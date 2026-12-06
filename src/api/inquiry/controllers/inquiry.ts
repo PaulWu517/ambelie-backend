@@ -466,7 +466,8 @@ export default factories.createCoreController('api::website-user.website-user', 
         return ctx.badRequest('Email, message, and productName are required');
       }
 
-      const adminEmail = process.env.ADMIN_EMAIL || process.env.SMTP_DEFAULT_FROM || 'hello@ambelie.com';
+      const adminEmail = process.env.ADMIN_EMAIL || process.env.SMTP_DEFAULT_FROM || 'Info@ambeile.com';
+      const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || process.env.FRONTEND_URL || 'https://www.ambeile.com').replace(/\/$/, '');
 
       // 发送给管理员/客服的邮件
       const adminEmailHtml = `
@@ -502,7 +503,7 @@ export default factories.createCoreController('api::website-user.website-user', 
           <div style="background-color: #333; color: white; padding: 30px; text-align: center; border-radius: 8px 8px 0 0;">
             <h1 style="margin: 0; font-size: 1.8rem; font-family: 'Solena-Regular', 'Times New Roman', 'Georgia', serif; font-weight: 400; color: #ffffff;">Inquiry Received</h1>
             <div style="margin: 15px 0 0 0; text-align: center;">
-              <img src="https://www.ambelie.com/assets/vi/Ambelie_whitelogo.png" alt="AMBELIE Logo" style="height: 35px; margin: 0 auto;" />
+              <img src="${siteUrl}/assets/vi/Ambelie_whitelogo.png" alt="AMBELIE Logo" style="height: 35px; margin: 0 auto;" />
             </div>
           </div>
 
@@ -518,7 +519,7 @@ export default factories.createCoreController('api::website-user.website-user', 
             <p style="color: #333;">Our team will review your request and get back to you shortly.</p>
             
             <div style="text-align: center; margin: 30px 0;">
-              <a href="https://www.ambelie.com/" style="display: inline-block; background-color: #555; color: white; padding: 12px 25px; text-decoration: none; border-radius: 5px; font-weight: 500; font-family: 'Poppins', 'Arial', sans-serif;">Visit Our Website</a>
+              <a href="${siteUrl}/" style="display: inline-block; background-color: #555; color: white; padding: 12px 25px; text-decoration: none; border-radius: 5px; font-weight: 500; font-family: 'Poppins', 'Arial', sans-serif;">Visit Our Website</a>
             </div>
             
             <p style="margin-top: 30px; color: #333;">Warm regards,<br><strong>The Ambelie Team</strong></p>
@@ -527,7 +528,7 @@ export default factories.createCoreController('api::website-user.website-user', 
             <div style="margin-top: 30px; padding: 25px; background-color: #f8f8f8; border-radius: 8px;">
               <div style="margin-bottom: 20px;">
                 <div style="display: flex; align-items: center; margin-bottom: 15px;">
-                  <img src="https://www.ambelie.com/assets/vi/Ambelie_VI_Logos.png" alt="AMBELIE Logo" style="height: 40px; margin-right: 15px;" />
+                  <img src="${siteUrl}/assets/vi/Ambelie_VI_Logos.png" alt="AMBELIE Logo" style="height: 40px; margin-right: 15px;" />
                 </div>
                 <p style="margin: 0 0 5px 0; font-size: 0.8rem; color: #666; font-family: 'Poppins', 'Arial', sans-serif;">NO.21 KANGPING ROAD</p>
                 <p style="margin: 0 0 5px 0; font-size: 0.8rem; color: #666; font-family: 'Poppins', 'Arial', sans-serif;">SHANGHAI</p>
