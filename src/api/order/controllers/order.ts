@@ -182,7 +182,7 @@ export default factories.createCoreController('api::order.order', ({ strapi }) =
           <html>
           <head>
             <meta charset="utf-8">
-            <title>Quote Request Received - AMBELIE</title>
+            <title>Quote Request Received - AMBEILE</title>
             <link rel="preconnect" href="https://fonts.googleapis.com">
             <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
             <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
@@ -191,13 +191,13 @@ export default factories.createCoreController('api::order.order', ({ strapi }) =
             <div style="background-color: #333; color: white; padding: 30px; text-align: center; border-radius: 8px 8px 0 0;">
               <h1 style="margin: 0; font-size: 1.8rem; font-family: 'Solena-Regular', 'Times New Roman', 'Georgia', serif; font-weight: 400; color: #ffffff;">Quote Request Received</h1>
               <div style="margin: 15px 0 0 0; text-align: center;">
-                <img src="${siteUrl}/assets/vi/Ambelie_whitelogo.png" alt="AMBELIE Logo" style="height: 35px; margin: 0 auto;" />
+                <img src="${siteUrl}/assets/vi/Ambelie_whitelogo.png" alt="AMBEILE Logo" style="height: 35px; margin: 0 auto;" />
               </div>
             </div>
 
             <div style="background-color: #fff; padding: 30px; border: 1px solid #ddd; border-radius: 0 0 8px 8px;">
               <p style="font-size: 1.1rem; margin-bottom: 20px; color: #333;">Dear ${customerName},</p>
-              <p style="color: #333;">Thank you for requesting a delivery quote from Ambelie. We have received your request and our logistics team is now calculating a comprehensive shipping route tailored to your destination.</p>
+              <p style="color: #333;">Thank you for requesting a delivery quote from Ambeile. We have received your request and our logistics team is now calculating a comprehensive shipping route tailored to your destination.</p>
               
               <div style="background-color: #f5f5f5; padding: 20px; border-radius: 8px; margin: 25px 0; border-left: 4px solid #666;">
                 <h3 style="margin: 0 0 15px 0; color: #333; font-family: 'Solena-Regular', 'Times New Roman', 'Georgia', serif; font-weight: 400;">Order Details (#${orderNumber})</h3>
@@ -222,23 +222,23 @@ export default factories.createCoreController('api::order.order', ({ strapi }) =
                 <a href="${siteUrl}/" style="display: inline-block; background-color: #555; color: white; padding: 12px 25px; text-decoration: none; border-radius: 5px; font-weight: 500; font-family: 'Poppins', 'Arial', sans-serif;">Visit Our Website</a>
               </div>
               
-              <p style="margin-top: 30px; color: #333;">Warm regards,<br><strong>The Ambelie Team</strong></p>
+              <p style="margin-top: 30px; color: #333;">Warm regards,<br><strong>The Ambeile Team</strong></p>
               
               <!-- Email Signature -->
               <div style="margin-top: 30px; padding: 25px; background-color: #f8f8f8; border-radius: 8px;">
                 <div style="margin-bottom: 20px;">
                   <div style="display: flex; align-items: center; margin-bottom: 15px;">
-                    <img src="${siteUrl}/assets/vi/Ambelie_VI_Logos.png" alt="AMBELIE Logo" style="height: 40px; margin-right: 15px;" />
+                    <img src="${siteUrl}/assets/vi/Ambelie_VI_Logos.png" alt="AMBEILE Logo" style="height: 40px; margin-right: 15px;" />
                   </div>
                   <p style="margin: 0 0 5px 0; font-size: 0.8rem; color: #666; font-family: 'Poppins', 'Arial', sans-serif;">NO.21 KANGPING ROAD</p>
                   <p style="margin: 0 0 5px 0; font-size: 0.8rem; color: #666; font-family: 'Poppins', 'Arial', sans-serif;">SHANGHAI</p>
                   <p style="margin: 0; font-size: 0.8rem; color: #666; font-family: 'Poppins', 'Arial', sans-serif;">
-                    <a href="https://www.instagram.com/ambelie_gallery" style="color: #666; text-decoration: underline; font-weight: 500;">@AMBELIE</a>
+                    <a href="https://www.instagram.com/ambelie_gallery" style="color: #666; text-decoration: underline; font-weight: 500;">@AMBEILE</a>
                   </p>
                 </div>
                 <div style="border-top: 1px solid #ddd; padding-top: 15px; text-align: center;">
                   <p style="margin: 0; font-size: 0.85rem; color: #999; font-family: 'Poppins', 'Arial', sans-serif;">This is an automated confirmation email. Please do not reply to this message.</p>
-                  <p style="margin: 5px 0 0 0; font-size: 0.85rem; color: #999; font-family: 'Poppins', 'Arial', sans-serif;">© ${new Date().getFullYear()} AMBELIE. All rights reserved.</p>
+                  <p style="margin: 5px 0 0 0; font-size: 0.85rem; color: #999; font-family: 'Poppins', 'Arial', sans-serif;">© ${new Date().getFullYear()} AMBEILE. All rights reserved.</p>
                 </div>
               </div>
             </div>
@@ -266,7 +266,7 @@ export default factories.createCoreController('api::order.order', ({ strapi }) =
         // 1. 发送给客户
         await strapi.plugin('email').service('email').send({
           to: customerEmail,
-          subject: `Ambelie - Quote Request Received (#${orderNumber})`,
+          subject: `Ambeile - Quote Request Received (#${orderNumber})`,
           html: customerEmailHtml,
         });
 

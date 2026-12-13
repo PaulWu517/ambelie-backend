@@ -5,9 +5,9 @@ export default {
     locales: ['zh'],
     translations: {
       zh: {
-        'Auth.form.welcome.title': '欢迎来到 Ambelie 管理面板',
+        'Auth.form.welcome.title': '欢迎来到 Ambeile 管理面板',
         'Auth.form.welcome.subtitle': '登录您的管理员账户',
-        'app.components.LeftMenu.navbrand.title': 'Ambelie 管理面板',
+        'app.components.LeftMenu.navbrand.title': 'Ambeile 管理面板',
       },
   },
     theme: {
