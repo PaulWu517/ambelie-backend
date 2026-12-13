@@ -533,7 +533,7 @@ export default factories.createCoreController('api::website-user.website-user', 
                 <p style="margin: 0 0 5px 0; font-size: 0.8rem; color: #666; font-family: 'Poppins', 'Arial', sans-serif;">NO.21 KANGPING ROAD</p>
                 <p style="margin: 0 0 5px 0; font-size: 0.8rem; color: #666; font-family: 'Poppins', 'Arial', sans-serif;">SHANGHAI</p>
                 <p style="margin: 0; font-size: 0.8rem; color: #666; font-family: 'Poppins', 'Arial', sans-serif;">
-                  <a href="https://www.instagram.com/ambelie_gallery" style="color: #666; text-decoration: underline; font-weight: 500;">@AMBEILE</a>
+                  <a href="https://www.instagram.com/ambeile_gallery/" style="color: #666; text-decoration: underline; font-weight: 500;">@AMBEILE</a>
                 </p>
               </div>
               <div style="border-top: 1px solid #ddd; padding-top: 15px; text-align: center;">

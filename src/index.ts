@@ -166,6 +166,52 @@ export default {
       
       strapi.log.info('Stripe webhook处理器添加完成');
     });
+    // 一次性幂等同步 Showroom 及 Space 动态文案中的品牌名 AMBELIE -> AMBEILE（保留 city 枚举值 About AMBELIE 不变）
+    (async () => {
+      try {
+        const replaceBrand = (val: any) =>
+          typeof val === 'string' ? val.replace(/AMBELIE/g, 'AMBEILE').replace(/Ambelie/g, 'Ambeile') : val;
+
+        const showrooms = await strapi.db.query('api::showroom.showroom').findMany({});
+        for (const sr of showrooms || []) {
+          const nextName = replaceBrand(sr.name);
+          const nextHeroDesc = replaceBrand(sr.heroDescription);
+          const nextContact = replaceBrand(sr.contactInfo);
+          if (nextName !== sr.name || nextHeroDesc !== sr.heroDescription || nextContact !== sr.contactInfo) {
+            await strapi.db.query('api::showroom.showroom').update({
+              where: { id: sr.id },
+              data: {
+                name: nextName,
+                heroDescription: nextHeroDesc,
+                contactInfo: nextContact,
+              },
+            });
+            strapi.log.info(`[BRAND-SYNC] Updated showroom#${sr.id} (${sr.city}) brand text to AMBEILE`);
+          }
+        }
+
+        const spaces = await strapi.db.query('showroom.space').findMany({});
+        for (const sp of spaces || []) {
+          const nextTitle = replaceBrand(sp.title);
+          const nextSubtitle = replaceBrand(sp.subtitle);
+          const nextDesc = replaceBrand(sp.description);
+          if (nextTitle !== sp.title || nextSubtitle !== sp.subtitle || nextDesc !== sp.description) {
+            await strapi.db.query('showroom.space').update({
+              where: { id: sp.id },
+              data: {
+                title: nextTitle,
+                subtitle: nextSubtitle,
+                description: nextDesc,
+              },
+            });
+            strapi.log.info(`[BRAND-SYNC] Updated showroom.space#${sp.id} (${sp.title}) brand text to AMBEILE`);
+          }
+        }
+      } catch (syncErr: any) {
+        strapi.log.warn(`[BRAND-SYNC] Showroom brand text sync skipped/failed: ${syncErr?.message || syncErr}`);
+      }
+    })();
+
     // ===== Operation Log: lifecycle subscription for selected models =====
     if ((strapi as any).__operationLogSubscribed) {
       // 避免开发环境热重载重复订阅导致重复记录
